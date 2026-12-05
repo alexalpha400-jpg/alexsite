@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ALEX ALPHA FORM</title>
+<style>
+  body { background: #111; font-family: Arial; display: flex; justify-content: center; margin-top: 80px; }
+  .box { background: white; padding: 30px; border-radius: 15px; width: 280px; text-align: center; box-shadow: 0 0 20px cyan; }
+  h1 { color: #6a00ff; font-size: 22px; }
+  input { width: 90%; padding: 10px; margin: 8px 0; border: 2px solid #6a00ff; border-radius: 8px; }
+  button { width: 95%; padding: 10px; background: #6a00ff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  .show { width: auto; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>ALEX ALPHA FORM</h1>
+  <p>NAME</p>
+  <input id="myName" type="text" placeholder="Enter Your Name">
+  <p>PASSWORD</p>
+  <input id="myPass" type="password" placeholder="Enter Password">
+  <br>
+  <input class="show" type="checkbox" onclick="showPass()"> Show Password
+  <br><br>
+  <button onclick="loginCheck()">LOGIN</button>
+  <p id="wrong" style="color:red;"></p>
+</div>
+
+<script>
+function showPass() {
+  var x = document.getElementById("myPass");
+  if (x.type == "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+
+function loginCheck() {
+  var name = document.getElementById("myName").value;
+  var pass = document.getElementById("myPass").value;
+
+  if (name == "ALEX" && pass == "2011") {
+    window.location.href = 'page2.html';
+  } else {
+    document.getElementById("wrong").innerText = "Wrong Name or Password!";
+  }
+}
+</script>
+
+</body>
+</html>
